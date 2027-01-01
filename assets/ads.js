@@ -81,10 +81,22 @@
     near.observe(slot);
   }
 
+  // The social bar blinks "(1) New Message!" in the browser tab: put the page's own title back at once.
+  // A page that changes its title later must also store it in window.PAGE_TITLE (see game.html).
+  function guardTitle() {
+    const original = document.title;
+    const restore = () => {
+      const want = window.PAGE_TITLE || original;
+      if (document.title !== want) document.title = want;
+    };
+    new MutationObserver(restore).observe(document.head, { childList: true, subtree: true, characterData: true });
+  }
+
   // VIP members see no ads; if we can't tell who is asking, show none.
   api('me').then(r => {
     if (r.vip || !(r.user || r.guest)) return;
     if (ADS.native.src) mountNative();
+    if (ADS.socialBar) guardTitle();
     if (ADS.socialBar) setTimeout(() => addScript(ADS.socialBar), ADS.socialBarDelay);
   }).catch(() => {});
 })();

@@ -132,7 +132,7 @@
           if (n && e && e.version === String(lv.version)) installedSetBundle(slug, n);
         });
       }
-      document.title = it.seo?.title || it.name;
+      document.title = window.PAGE_TITLE = it.seo?.title || it.name;   // PAGE_TITLE: ads.js keeps the tab on it
       document.getElementById('tabbar').innerHTML = tabBarHTML(it.type || 'game');
       const latest = it.versions?.[0];
       const stat = (k, v) => `<div class="stat"><div class="k">${k}</div><div class="v" title="${esc(v)}">${esc(v || '—')}</div></div>`;
@@ -276,6 +276,6 @@
         .catch(err => { el.innerHTML = `<p class="empty">${err.status === 404 ? 'Game not found.' : esc(err.message)}</p>`; });
     }
   </script>
-  <script src="assets/ads.js?v=20270101c"></script>
+  <script src="assets/ads.js?v=20270101d"></script>
 </body>
 </html>
