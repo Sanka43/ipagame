@@ -5,8 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-  <meta name="description" content="Download games and apps for iPhone and iPad.">
-  <title>Game Store</title>
+  <title>IPA Game Store App – Games &amp; Apps for iPhone and iPad</title>
+  <meta name="description" content="Browse IPA games and apps for iPhone and iPad in one web app: new releases, popular picks and categories. Add it to your Home Screen and install games with LiveContainer.">
+  <link rel="canonical" href="https://app.ipagame.store/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="IPA Game Store">
+  <meta property="og:title" content="IPA Game Store App – Games &amp; Apps for iPhone and iPad">
+  <meta property="og:description" content="New releases, popular picks and categories of IPA games and apps for iPhone and iPad.">
+  <meta property="og:url" content="https://app.ipagame.store/">
+  <meta property="og:image" content="https://app.ipagame.store/assets/icons/apple-touch-icon.png">
   <link rel="icon" href="assets/icons/favicon.ico" sizes="any">
   <link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
@@ -19,16 +26,8 @@
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "z44ygem4ph");
   </script>
-  <script>
-    if (localStorage.getItem('me_active') !== '1') {
-      document.documentElement.classList.add('auth-pending');
-    }
-  </script>
-  <style>
-    html.auth-pending main.wrap { visibility: hidden !important; }
-  </style>
 </head>
-<body data-auth="required">
+<body data-auth="public">
   <main class="wrap">
     <div id="today" hidden></div>
 
@@ -72,7 +71,7 @@
 
   <nav class="tabbar" id="tabbar" aria-label="Main"></nav>
 
-  <script src="assets/common.js?v=20261015a"></script>
+  <script src="assets/common.js?v=20270101a"></script>
   <script>
     const $ = s => document.querySelector(s);
     const PER_PAGE = 24;
@@ -299,9 +298,8 @@
     // blurred copy of itself.
     async function loadHeroImage(slug, id) {
       try {
-        const { item } = await api('get', { params: { slug } });
-        const shot = item.ipad_screenshots?.[0] || item.screenshots?.[0];
-        const src = shot || item.icon;
+        const { shot, icon } = await api('banner_art', { params: { slug } });
+        const src = shot || icon;
         if (!src || id !== reqId) return;
         document.querySelectorAll(`#today .hero-card[data-slug="${CSS.escape(slug)}"]`).forEach(card => {
           const img = new Image();

@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /download/
+
+Sitemap: https://app.ipagame.store/sitemap.xml

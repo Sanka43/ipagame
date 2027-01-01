@@ -227,7 +227,7 @@ function is_guest(): bool
     return !empty($_SESSION['is_guest']);
 }
 
-// The store is members-only: browsing needs a logged-in user, admin, or guest session.
+// Game pages are members-only: they need a logged-in user, admin, or guest session. The home page's list is public.
 function require_member(): void
 {
     if (!is_admin() && !current_user() && !is_guest()) throw new ApiError('Login required', 401);
@@ -1765,8 +1765,8 @@ register_shutdown_function(function () {
 
 try {
     switch ($_GET['action'] ?? '') {
+        // Public: the home page is open to visitors and search engines (rows carry no download links).
         case 'list':
-            require_member();
             $all = is_admin() && !empty($_GET['all']);
             // No page param: the admin panel's list.
             if (!isset($_GET['page'])) {
@@ -1832,6 +1832,12 @@ try {
                 'category_meta' => (object)category_meta(),
                 'social' => SOCIAL,
             ]);
+
+        // Public: just the picture for a home page banner; the game itself ('get') needs a session.
+        case 'banner_art':
+            $item = find_item(null, (string)($_GET['slug'] ?? ''));
+            if (!$item || !is_published($item)) throw new ApiError('Not found', 404);
+            respond(['shot' => $item['ipad_screenshots'][0] ?? $item['screenshots'][0] ?? '', 'icon' => $item['icon'] ?? '']);
 
         case 'get':
             require_member();
